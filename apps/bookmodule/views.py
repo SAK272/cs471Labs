@@ -1,5 +1,7 @@
 from django.shortcuts import render
 from django.http import HttpResponse
+from .models import Book
+from django.db.models import Q  #option for make search in th db
 
 def index(request):
     name = request.GET.get("name") or "world!"
@@ -60,3 +62,39 @@ def search(request):
             
         return render(request, 'bookmodule/bookList.html', {'books':newBooks})
     return render(request, "bookmodule/search.html")
+
+
+
+#option for make search in th db
+
+#def search(request):
+#    if request.method != "POST":
+#        return render(request, "bookmodule/search.html")
+#
+#    keyword = request.POST.get("keyword", "").strip()
+#    search_title = request.POST.get("option1")
+#    search_author = request.POST.get("option2")
+#
+#    books = Book.objects.none()
+#
+#    if keyword and (search_title or search_author):
+#        query = Q()
+#        if search_title:
+#            query |= Q(title__icontains=keyword)
+#        if search_author:
+#            query |= Q(author__icontains=keyword)
+#
+#        books = Book.objects.filter(query)
+#
+#    return render(request, "bookmodule/bookList.html", {"books": books})
+#
+def simple_query(request):
+    mybooks=Book.objects.filter(title__icontains='and') # <- multiple objects
+    return render(request, 'bookmodule/bookList.html', {'books':mybooks})
+
+def complex_query(request):
+    mybooks=books=Book.objects.filter(author__isnull = False).filter(title__icontains='and').filter(edition__gte = 2).exclude(price__lte = 100)[:10]
+    if len(mybooks)>=1:
+        return render(request, 'bookmodule/bookList.html', {'books':mybooks})
+    else:
+        return render(request, 'bookmodule/index.html')

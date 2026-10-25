@@ -10,6 +10,8 @@ urlpatterns = [
     path('html5/listing',views.listing),
     path('html5/tables',views.tables),
     path('search', views.search, name="books.search"),
+    path('simple/query', views.simple_query),
+    path('complex/query', views.complex_query),
 #    path('index2/<int:val1>/', views.index2),
 #    path('<int:bookId>', views.viewbook)
 ]

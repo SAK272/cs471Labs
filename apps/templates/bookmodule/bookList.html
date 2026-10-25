@@ -7,14 +7,19 @@
 <h1>Search Results</h1>
 
 {% if books %}
-    {% for book in books %}
-        <div>
-            <h3>ID: {{ book.id }}</h3>
-            <p><strong>Title:</strong> {{ book.title }}</p>
-            <p><strong>Author:</strong> {{ book.author }}</p>
-        </div>
+    
+    {% for obj in books %}
+        ID: {{obj.id}}, Title: {{obj.title}}
         <hr>
     {% endfor %}
+<!--    {% for book in books %}-->
+<!--        <div>-->
+<!--            <h3>ID: {{ book.id }}</h3>-->
+<!--            <p><strong>Title:</strong> {{ book.title }}</p>-->
+<!--            <p><strong>Author:</strong> {{ book.author }}</p>-->
+<!--        </div>-->
+<!--        <hr>-->
+<!--    {% endfor %}-->
 {% else %}
     <p>No books found matching your search criteria.</p>
 {% endif %}
