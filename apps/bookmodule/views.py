@@ -1,7 +1,8 @@
 from django.shortcuts import render
 from django.http import HttpResponse
-from .models import Book
-from django.db.models import Q  #option for make search in th db
+from .models import Book, Student
+from django.db.models import Count, Sum, Avg, Max, Min, Q
+
 
 def index(request):
     name = request.GET.get("name") or "world!"
@@ -98,3 +99,54 @@ def complex_query(request):
         return render(request, 'bookmodule/bookList.html', {'books':mybooks})
     else:
         return render(request, 'bookmodule/index.html')
+
+def lab8_task1(request):
+    mybooks=Book.objects.filter(price__lte = 80) # <- multiple objects
+    return render(request, 'bookmodule/bookList.html', {'books':mybooks})
+
+def lab8_task2(request):
+    mybooks=Book.objects.filter(
+    Q(edition__gt = 3) &
+    Q(title__icontains='qu')|
+    Q(author__icontains='qu')
+    )
+    if len(mybooks)>=1:
+        return render(request, 'bookmodule/bookList.html', {'books':mybooks})
+    else:
+        return render(request, 'bookmodule/index.html')
+
+def lab8_task3(request):
+    mybooks=Book.objects.filter(
+    Q(edition__lte = 3) &
+    (~Q(title__icontains='qu')|
+    ~Q(author__icontains='qu'))
+    )
+    if len(mybooks)>=1:
+        return render(request, 'bookmodule/bookList.html', {'books':mybooks})
+    else:
+        return render(request, 'bookmodule/index.html')
+
+def lab8_task4(request):
+    mybooks=Book.objects.order_by("title")
+    return render(request, 'bookmodule/bookList.html', {'books':mybooks})
+
+def lab8_task5(request):
+
+    stats = Book.objects.aggregate(
+    book_count=Count("id"),
+    total_price=Sum("price"),
+    average_price=Avg("price"),
+    maximum_price=Max("price"),
+    minimum_price=Min("price")
+    )
+    return render(request, 'bookmodule/lab8_task5.html', {"stats": stats})
+
+def students_per_city(request):
+    city_counts = (
+       Student.objects
+       .values("address__city")
+       .annotate(student_count=Count("id"))
+       .order_by("address__city")
+   )
+    return render(request,'bookmodule/students_per_city.html', { "city_counts": city_counts})
+                

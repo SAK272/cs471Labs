@@ -1,0 +1,18 @@
+{% extends "layouts/base.html" %}
+
+{% load static %}
+
+{% block title %}List of Books{% endblock title %}
+
+{% block content %}
+
+<h1>Students per city</h1>
+<ul>
+  {% for row in city_counts %}
+    <li>{{ row.address__city }}: {{ row.student_count }}</li>
+  {% empty %}
+    <li>No students found.</li>
+  {% endfor %}
+</ul>
+
+{% endblock content %}
