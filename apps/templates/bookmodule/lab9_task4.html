@@ -1,0 +1,29 @@
+{% extends "layouts/base.html" %}
+
+{% load static %}
+
+{% block title %}List of Books{% endblock title %}
+
+{% block content %}
+<h1>Book Prices by Publisher </h1>
+<table border = '1'>
+    <tr>
+        <th>Publisher</th>
+        <th>Average</th>
+        <th>Minimum</th>
+        <th>Maximum</th>
+    </tr>
+    
+    {% for publisher in publishers %}
+    <tr>
+        <td>{{ publisher.name }}</td>
+        <td>{{ publisher.average_price }}</td>
+        <td>{{ publisher.minimum_price }}</td>
+        <td>{{ publisher.maximum_price }}</td>
+    </tr>
+    {% endfor %}
+</table>
+    
+        
+    
+{% endblock content %}

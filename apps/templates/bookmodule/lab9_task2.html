@@ -1,0 +1,25 @@
+{% extends "layouts/base.html" %}
+
+{% load static %}
+
+{% block title %}List of Books{% endblock title %}
+
+{% block content %}
+<h1>Publishers books </h1>
+<table border = '1'>
+    <tr>
+        <th>Publisher</th>
+        <th>Number of books</th>
+    </tr>
+    
+    {% for publisher in publishers %}
+    <tr>
+        <td>{{ publisher.name }}</td>
+        <td>{{ publisher.total_books }}</td>
+    </tr>
+    {% endfor %}
+</table>
+    
+        
+    
+{% endblock content %}

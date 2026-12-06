@@ -1,0 +1,34 @@
+{% extends "layouts/base.html" %}
+
+{% load static %}
+
+{% block title %}List of Books{% endblock title %}
+
+{% block content %}
+
+<h1>Highly Rated Books by Publisher</h1>
+
+<table border="1">
+    <tr>
+        <th>Publisher</th>
+        <th>Count</th>
+        <th>Book titles and quantities</th>
+    </tr>
+
+    {% for publisher in publishers %}
+    <tr>
+        <td>{{ publisher.name }}</td>
+        <td>{{ publisher.highly_rated_count }}</td>
+        <td>
+            {% for book in publisher.book2_set.all %}
+                {% if book.rating >= 4 %}
+                    {{ book.title }} (quantity: {{ book.quantity }})<br>
+                {% endif %}
+            {% empty %}
+                No books
+            {% endfor %}
+        </td>
+    </tr>
+    {% endfor %}
+
+{% endblock content %}

@@ -18,6 +18,12 @@ urlpatterns = [
     path('lab8/task4', views.lab8_task4),
     path('lab8/task5', views.lab8_task5),
     path('students_per_city', views.students_per_city),
+    path('lab9/task1', views.lab9_task1),
+    path('lab9/task2', views.lab9_task2),
+    path('lab9/task3', views.lab9_task3),
+    path('lab9/task4', views.lab9_task4),
+    path('lab9/task5', views.lab9_task5),
+    path('lab9/task6', views.lab9_task6),
 #    path('index2/<int:val1>/', views.index2),
 #    path('<int:bookId>', views.viewbook)
 ]
