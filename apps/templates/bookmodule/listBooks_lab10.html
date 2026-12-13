@@ -1,0 +1,23 @@
+{% extends "layouts/base.html" %}
+{% load static %}
+
+{% block title %} Book Search Results {% endblock title %}
+
+{% block content %}
+<h1>Books</h1>
+
+<a href="/books/lab9_part1/addbook">Add a new book</a>
+
+<ul>
+    {% for obj in books %}
+    <li>
+        {{ obj.id }} {{ obj }}
+        
+        <a href="/books/lab9_part1/editbook/{{ obj.id }}">Edit</a>
+        <a href="/books/lab9_part1/deletebook/{{ obj.id }}" onclick="return confirm('Are you sure you want to delete this book?');">Delete</a>
+   </li>
+    {%empty%}
+    <li>No books found.</li>
+    {% endfor %}
+</ul>
+{% endblock content %}

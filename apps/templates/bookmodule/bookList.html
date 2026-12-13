@@ -9,7 +9,7 @@
 {% if books %}
     
     {% for obj in books %}
-        ID: {{obj.id}}, Title: {{obj.title}}
+        ID: {{obj.id}}, Title: {{obj.title}},  Price ${{obj.price}},           Edition {{obj.edition}}
         <hr>
     {% endfor %}
 <!--    {% for book in books %}-->
